@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>教室と時間割</title>
+</head>
+
+<body>
+    <h2>教室と時間割</h2>
+    <table border="1">
+        <tr>
+            <th>部屋番号</th>
+            <th>教科</th>
+        </tr>
+        <% for( let row of data ) { %>
+            <tr>
+                <td><%= row.number %></td>
+                <td><%= row.name %></td>
+            </tr>
+            <% } %>
+    </table>
+</body>
+</html>
