@@ -6,4 +6,18 @@ app.set("view engine", "ejs");
 app.use("/public", express.static(__dirname + "/public"));
 app.use(express.urlencoded({ extended: true }));
 
+app.get("/", (req, res) => {
+    res.redirect("/public/index.html");
+});
+
+let classrooms = [
+    { id: 1, number: "1102", name: "建築構造材料", day: "金曜", period: "2-3限" },
+    { id: 2, number: "1102", name: "電気回路及び演習１", day: "金曜", period: "5-8限" },
+]
+
+app.get("/classrooms", (req, res) =>{
+    res.render('class', {data: classrooms });
+    
+})
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
