@@ -9,6 +9,7 @@
 - 一覧表示（教室番号と教科）
 - 詳細表示
 - 追加
+- 編集
 - 削除
 
 使用技術は Node.js，Express，EJS．
@@ -24,6 +25,9 @@ stateDiagram-v2
     一覧表示 --> 追加画面: 追加リンク
     追加画面 --> 一覧表示: 送信
     追加画面 --> 一覧表示: 一覧へ戻るリンク
+    詳細表示 --> 編集画面: 編集リンク
+    編集画面 --> 詳細表示: 更新
+    編集画面 --> 詳細表示: 詳細へ戻るリンク
     詳細表示 --> 一覧表示: 削除ボタン
 ```
 
@@ -37,6 +41,8 @@ GET | /classrooms | 一覧表示 | class.ejs
 GET | /classrooms/create | 追加画面 | form_create.ejs
 POST | /classrooms | 追加処理後，一覧へリダイレクト | -
 GET | /classrooms/:id | 詳細表示 | detail.ejs
+GET | /classrooms/:id/edit | 編集画面 | form_edit.ejs
+POST | /classrooms/:id/update | 更新処理後，詳細へリダイレクト | -
 POST | /classrooms/:id/delete | 削除処理後，一覧へリダイレクト | -
 
 ## データ構造
@@ -132,3 +138,31 @@ period | text | 時限 | 文字列
 パラメータ名 | 属性 | 内容 | 値
 -|-|-|-
 id | パス | データの通し番号 | 数値
+
+### GET /classrooms/:id/edit
+
+- 入力: パラメータ `id`
+- 処理: `id` に一致するデータを `classrooms` から探す
+- 出力: 編集画面（form_edit.ejs）．現在の値を入力済みで表示する．すべて必須で，送信先は `POST /classrooms/:id/update` である．詳細へ戻るリンクを付ける．該当するデータが無い場合は HTTP 404 を返し，「該当する授業がありません」と表示する
+
+#### パラメータ
+
+パラメータ名 | 属性 | 内容 | 値
+-|-|-|-
+id | パス | データの通し番号 | 数値
+
+### POST /classrooms/:id/update
+
+- 入力: パラメータ `id` と，編集画面の form の内容（リクエストボディ）
+- 処理: `id` に一致するデータの教室番号，教科，曜日，時限を，送られた値に書き換える．`id` は変えない．一致するデータが無い場合は何も書き換えない
+- 出力: 詳細へリダイレクトする（HTTP 302，`/classrooms/:id`）．一致するデータが無い場合は，リダイレクト先の詳細が HTTP 404 になる
+
+#### パラメータ
+
+パラメータ名 | 属性 | 内容 | 値
+-|-|-|-
+id | パス | データの通し番号 | 数値
+number | text | 教室番号 | 文字列
+name | text | 教科名 | 文字列
+day | text | 曜日 | 文字列
+period | text | 時限 | 文字列
