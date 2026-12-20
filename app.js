@@ -22,6 +22,10 @@ app.get("/classrooms", (req, res) =>{
 app.get("/classrooms/:id", (req, res) => {
     const id = Number(req.params.id);
     const classroom = classrooms.find(c => c.id === id);
+        if (classroom === undefined) {
+        res.status(404).send("該当する授業がありません");
+        return;
+    }
     res.render('detail', { data: classroom });
 });
 
