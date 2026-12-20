@@ -68,4 +68,17 @@ app.get("/classrooms/:id/edit", (req, res) => {
     res.render('form_edit', { data: classroom });
 });
 
+app.post("/classrooms/:id/update", (req, res) => {
+    const id = Number(req.params.id);
+    for (let i = 0; i < classrooms.length; i++) {
+        if (classrooms[i].id == id) {
+            classrooms[i].number = req.body.number;
+            classrooms[i].name = req.body.name;
+            classrooms[i].day = req.body.day;
+            classrooms[i].period = req.body.period;
+        }
+    }
+    res.redirect("/classrooms/" + id);
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
