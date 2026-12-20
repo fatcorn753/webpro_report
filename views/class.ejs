@@ -16,7 +16,7 @@
         <% for( let row of data ) { %>
             <tr>
                 <td><%= row.number %></td>
-                <td><%= row.name %></td>
+                <td><a href="/classrooms/<%= row.id %>"><%= row.name %></a></td>
             </tr>
             <% } %>
     </table>
