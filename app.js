@@ -33,4 +33,14 @@ app.get("/classrooms/:id", (req, res) => {
     res.render('detail', { data: classroom });
 });
 
+app.post("/classrooms", (req, res) => {
+    const id = classrooms.length + 1;
+    const number = req.body.number;
+    const name = req.body.name;
+    const day = req.body.day;
+    const period = req.body.period;
+    classrooms.push( { id: id, number: number, name: name, day: day, period: period } );
+    res.redirect("/classrooms");
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
