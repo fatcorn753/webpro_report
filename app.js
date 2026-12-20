@@ -43,4 +43,14 @@ app.post("/classrooms", (req, res) => {
     res.redirect("/classrooms");
 });
 
+app.post("/classrooms/:id/delete", (req, res) => {
+    const id = Number(req.params.id);
+    for (let i = 0; i < classrooms.length; i++) {
+        if (classrooms[i].id == id) {
+            classrooms.splice(i, 1);
+        }
+    }
+    res.redirect("/classrooms");
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
