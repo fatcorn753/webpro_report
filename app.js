@@ -19,6 +19,10 @@ app.get("/classrooms", (req, res) => {
     res.render('class', { data: classrooms });
 })
 
+app.get("/classrooms/create", (req, res) => {
+    res.render('form');
+});
+
 app.get("/classrooms/:id", (req, res) => {
     const id = Number(req.params.id);
     const classroom = classrooms.find(c => c.id === id);

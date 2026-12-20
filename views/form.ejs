@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>授業の追加</title>
+</head>
+
+<body>
+    <h2>授業の追加</h2>
+    <form action="/classrooms" method="post">
+        <p>教室番号: <input type="text" name="number" required></p>
+        <p>教科: <input type="text" name="name" required></p>
+        <p>曜日: <input type="text" name="day" required></p>
+        <p>時限: <input type="text" name="period" required></p>
+        <input type="submit" value="追加">
+    </form>
+    <a href="/classrooms">一覧へ戻る</a>
+</body>
+
+</html>
