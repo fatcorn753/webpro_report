@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>授業の詳細</title>
+</head>
+
+<body>
+    <h2>授業の詳細</h2>
+    <table border="1">
+        <tr><th>教室番号</th><td><%= data.number %></td></tr>
+        <tr><th>教科</th><td><%= data.name %></td></tr>
+        <tr><th>曜日</th><td><%= data.day %></td></tr>
+        <tr><th>時限</th><td><%= data.period %></td></tr>
+    </table>
+    <a href="/classrooms">一覧へ戻る</a>
+</body>
+</html>
