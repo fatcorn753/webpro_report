@@ -8,6 +8,7 @@
 
 - 一覧表示（教室番号と教科）
 - 詳細表示
+- 追加
 
 使用技術は Node.js，Express，EJS．
 
@@ -19,6 +20,9 @@ stateDiagram-v2
     ホーム --> 一覧表示: 教室一覧へのリンク
     一覧表示 --> 詳細表示: 教科名のリンク
     詳細表示 --> 一覧表示: 一覧へ戻るリンク
+    一覧表示 --> 追加画面: 追加リンク
+    追加画面 --> 一覧表示: 送信
+    追加画面 --> 一覧表示: 一覧へ戻るリンク
 ```
 
 ## HTTP メソッドとリソース名
@@ -28,6 +32,8 @@ stateDiagram-v2
 GET | / | `/public/index.html` へリダイレクト | -
 GET | /public/index.html | ホーム | index.html（静的ファイル）
 GET | /classrooms | 一覧表示 | class.ejs
+GET | /classrooms/create | 追加画面 | form.ejs
+POST | /classrooms | 追加処理後，一覧へリダイレクト | -
 GET | /classrooms/:id | 詳細表示 | detail.ejs
 
 ## データ構造
@@ -84,3 +90,30 @@ let classrooms = [
 パラメータ名 | 属性 | 内容 | 値
 -|-|-|-
 id | パス | データの通し番号 | 数値
+
+### GET /classrooms/create
+
+- 入力: なし
+- 処理: なし
+- 出力: 追加画面（form.ejs）．教室番号，教科，曜日，時限の入力欄を表示する．すべて必須で，送信先は `POST /classrooms` である．一覧へ戻るリンクを付ける
+
+#### パラメータ
+
+パラメータ名 | 属性 | 内容 | 値
+-|-|-|-
+(なし) | - | - | -
+
+### POST /classrooms
+
+- 入力: 追加画面の form の内容（リクエストボディ）
+- 処理: `classrooms` の件数 + 1 を `id` として，送られた値を持つデータを 1 件，末尾に追加する
+- 出力: 一覧へリダイレクトする（HTTP 302，`/classrooms`）．リダイレクトにより，追加直後に再読み込みしても同じデータが二重に追加されない
+
+#### パラメータ
+
+パラメータ名 | 属性 | 内容 | 値
+-|-|-|-
+number | text | 教室番号 | 文字列
+name | text | 教科名 | 文字列
+day | text | 曜日 | 文字列
+period | text | 時限 | 文字列
