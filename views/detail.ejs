@@ -14,6 +14,7 @@
         <tr><th>曜日</th><td><%= data.day %></td></tr>
         <tr><th>時限</th><td><%= data.period %></td></tr>
     </table>
+    <a href="/classrooms/<%= data.id %>/edit">編集</a>
     <form action="/classrooms/<%= data.id %>/delete" method="post">
         <input type="submit" value="削除">
     </form>
