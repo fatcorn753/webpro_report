@@ -34,7 +34,7 @@ stateDiagram-v2
 GET | / | `/public/index.html` へリダイレクト | -
 GET | /public/index.html | ホーム | index.html（静的ファイル）
 GET | /classrooms | 一覧表示 | class.ejs
-GET | /classrooms/create | 追加画面 | form.ejs
+GET | /classrooms/create | 追加画面 | form_create.ejs
 POST | /classrooms | 追加処理後，一覧へリダイレクト | -
 GET | /classrooms/:id | 詳細表示 | detail.ejs
 POST | /classrooms/:id/delete | 削除処理後，一覧へリダイレクト | -
@@ -98,7 +98,7 @@ id | パス | データの通し番号 | 数値
 
 - 入力: なし
 - 処理: なし
-- 出力: 追加画面（form.ejs）．教室番号，教科，曜日，時限の入力欄を表示する．すべて必須で，送信先は `POST /classrooms` である．一覧へ戻るリンクを付ける
+- 出力: 追加画面（form_create.ejs）．教室番号，教科，曜日，時限の入力欄を表示する．すべて必須で，送信先は `POST /classrooms` である．一覧へ戻るリンクを付ける
 
 #### パラメータ
 
