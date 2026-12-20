@@ -15,14 +15,14 @@ let classrooms = [
     { id: 2, number: "1102", name: "電気回路及び演習１", day: "金曜", period: "5-8限" },
 ]
 
-app.get("/classrooms", (req, res) =>{
-    res.render('class', {data: classrooms });
+app.get("/classrooms", (req, res) => {
+    res.render('class', { data: classrooms });
 })
 
 app.get("/classrooms/:id", (req, res) => {
     const id = Number(req.params.id);
     const classroom = classrooms.find(c => c.id === id);
-        if (classroom === undefined) {
+    if (classroom === undefined) {
         res.status(404).send("該当する授業がありません");
         return;
     }
