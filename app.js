@@ -20,7 +20,7 @@ app.get("/classrooms", (req, res) => {
 })
 
 app.get("/classrooms/create", (req, res) => {
-    res.render('form');
+    res.render('form_create');
 });
 
 app.get("/classrooms/:id", (req, res) => {
