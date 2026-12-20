@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>授業の編集</title>
+</head>
+
+<body>
+    <h2>授業の編集</h2>
+    <form action="/classrooms/<%= data.id %>/update" method="post">
+        <p>教室番号: <input type="text" name="number" value="<%= data.number %>" required></p>
+        <p>教科: <input type="text" name="name" value="<%= data.name %>" required></p>
+        <p>曜日: <input type="text" name="day" value="<%= data.day %>" required></p>
+        <p>時限: <input type="text" name="period" value="<%= data.period %>" required></p>
+        <input type="submit" value="更新">
+    </form>
+    <a href="/classrooms/<%= data.id %>">詳細へ戻る</a>
+</body>
+</html>
