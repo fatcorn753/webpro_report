@@ -81,4 +81,13 @@ app.post("/classrooms/:id/update", (req, res) => {
     res.redirect("/classrooms/" + id);
 });
 
+let books = [
+    { id: 1, title: "コンピュターシステムの理論と実装", author: "オライリー・ジャパン", genre: "技術書", status: "未読" },
+    { id: 2, title: "ノルウェイの森", author: "村上春樹", genre: "小説", status: "読了" },
+];
+
+app.get("/books", (req, res) => {
+    res.render('book_list', { data: books });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
