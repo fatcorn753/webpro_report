@@ -82,7 +82,7 @@ app.post("/classrooms/:id/update", (req, res) => {
 });
 
 let books = [
-    { id: 1, title: "コンピュータシステムの理論と実装", author: "オライリー・ジャパン", genre: "技術書", status: "未読" },
+    { id: 1, title: "コンピュータシステムの理論と実装", author: "Noam Nisan, Shimon Schocken", genre: "技術書", status: "未読" },
     { id: 2, title: "ノルウェイの森", author: "村上春樹", genre: "小説", status: "読了" },
 ];
 
