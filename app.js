@@ -109,4 +109,14 @@ app.get("/books/:id", (req, res) => {
     res.render('book_detail', { data: book });
 });
 
+app.post("/books", (req, res) => {
+    const id = books.length + 1;
+    const title = req.body.title;
+    const author = req.body.author;
+    const genre = req.body.genre;
+    const status = req.body.status;
+    books.push( { id: id, title: title, author: author, genre: genre, status: status } );
+    res.redirect("/books");
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
