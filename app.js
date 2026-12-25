@@ -185,4 +185,14 @@ app.get("/records/:id", (req, res) => {
     res.render('record_detail', { data: record });
 });
 
+app.post("/records", (req, res) => {
+    const id = records.length + 1;
+    const item = req.body.item;
+    const amount = req.body.amount;
+    const type = req.body.type;
+    const date = req.body.date;
+    records.push( { id: id, item: item, amount: amount, type: type, date: date } );
+    res.redirect("/records");
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
