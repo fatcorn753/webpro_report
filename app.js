@@ -195,4 +195,14 @@ app.post("/records", (req, res) => {
     res.redirect("/records");
 });
 
+app.post("/records/:id/delete", (req, res) => {
+    const id = Number(req.params.id);
+    for (let i = 0; i < records.length; i++) {
+        if (records[i].id == id) {
+            records.splice(i, 1);
+        }
+    }
+    res.redirect("/records");
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
