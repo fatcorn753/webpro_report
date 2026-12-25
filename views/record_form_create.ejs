@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>収支の追加</title>
+</head>
+
+<body>
+    <h2>収支の追加</h2>
+    <form action="/records" method="post">
+        <p>内容: <input type="text" name="item" required></p>
+        <p>金額: <input type="text" name="amount" required></p>
+        <p>収支: <input type="text" name="type" required></p>
+        <p>日付: <input type="text" name="date" required></p>
+        <input type="submit" value="追加">
+    </form>
+    <a href="/records">一覧へ戻る</a>
+</body>
+</html>
