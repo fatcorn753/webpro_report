@@ -220,4 +220,17 @@ app.get("/records/:id/edit", (req, res) => {
     res.render('record_form_edit', { data: record });
 });
 
+app.post("/records/:id/update", (req, res) => {
+    const id = Number(req.params.id);
+    for (let i = 0; i < records.length; i++) {
+        if (records[i].id == id) {
+            records[i].item = req.body.item;
+            records[i].amount = req.body.amount;
+            records[i].type = req.body.type;
+            records[i].date = req.body.date;
+        }
+    }
+    res.redirect("/records/" + id);
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
