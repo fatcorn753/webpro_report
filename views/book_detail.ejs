@@ -14,6 +14,9 @@
         <tr><th>ジャンル</th><td><%= data.genre %></td></tr>
         <tr><th>状態</th><td><%= data.status %></td></tr>
     </table>
+    <form action="/books/<%= data.id %>/delete" method="post">
+        <input type="submit" value="削除">
+    </form>
     <a href="/books">一覧へ戻る</a>
 </body>
 </html>
