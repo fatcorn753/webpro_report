@@ -14,6 +14,7 @@ let classrooms = [
     { id: 1, number: "1102", name: "建築構造材料", day: "金曜", period: "2-3限" },
     { id: 2, number: "1102", name: "電気回路及び演習１", day: "金曜", period: "5-8限" },
 ]
+let classroomNextId = 3;
 
 app.get("/classrooms", (req, res) => {
     res.render('class', { data: classrooms });
