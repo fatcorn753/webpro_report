@@ -60,10 +60,10 @@ app.get("/classrooms/:id/edit", (req, res) => {
         if (classrooms[i].id == id) {
             classroom = classrooms[i];
         }
-        if (classroom === undefined) {
-            res.status(404).send("該当する授業がありません");
-            return;
-        }
+    }
+    if (classroom === undefined) {
+        res.status(404).send("該当する授業がありません");
+        return;
     }
     res.render('form_edit', { data: classroom });
 });
