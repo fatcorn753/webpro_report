@@ -14,7 +14,8 @@
         <tr><th>収支</th><td><%= data.type %></td></tr>
         <tr><th>日付</th><td><%= data.date %></td></tr>
     </table>
-    
+
+    <a href="/records/<%= data.id %>/edit">編集</a>
     <form action="/records/<%= data.id %>/delete" method="post">
         <input type="submit" value="削除">
     </form>
