@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>収支の詳細</title>
+</head>
+
+<body>
+    <h2>収支の詳細</h2>
+    <table border="1">
+        <tr><th>内容</th><td><%= data.item %></td></tr>
+        <tr><th>金額</th><td><%= data.amount %></td></tr>
+        <tr><th>収支</th><td><%= data.type %></td></tr>
+        <tr><th>日付</th><td><%= data.date %></td></tr>
+    </table>
+    <a href="/records">一覧へ戻る</a>
+</body>
+</html>

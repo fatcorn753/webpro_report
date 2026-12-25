@@ -15,7 +15,7 @@
         </tr>
         <% for( let row of data ) { %>
             <tr>
-                <td><%= row.item %></td>
+                <td><a href="/records/<%= row.id %>"><%= row.item %></a></td>
                 <td><%= row.amount %></td>
             </tr>
         <% } %>
