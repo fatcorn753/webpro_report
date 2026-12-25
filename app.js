@@ -165,6 +165,7 @@ let records = [
     { id: 1, item: "アルバイト代", amount: "30000", type: "収入", date: "12月15日" },
     { id: 2, item: "教科書", amount: "3000", type: "支出", date: "12月20日" },
 ];
+let recordNextId = 3;
 
 app.get("/records", (req, res) => {
     res.render('record_list', { data: records });
@@ -190,7 +191,8 @@ app.get("/records/:id", (req, res) => {
 });
 
 app.post("/records", (req, res) => {
-    const id = records.length + 1;
+    const id = recordNextId;
+    recordNextId++;
     const item = req.body.item;
     const amount = req.body.amount;
     const type = req.body.type;
