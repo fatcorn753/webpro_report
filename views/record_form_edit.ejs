@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>収支の編集</title>
+</head>
+
+<body>
+    <h2>収支の編集</h2>
+    <form action="/records/<%= data.id %>/update" method="post">
+        <p>内容: <input type="text" name="item" value="<%= data.item %>" required></p>
+        <p>金額: <input type="text" name="amount" value="<%= data.amount %>" required></p>
+        <p>収支: <input type="text" name="type" value="<%= data.type %>" required></p>
+        <p>日付: <input type="text" name="date" value="<%= data.date %>" required></p>
+        <input type="submit" value="更新">
+    </form>
+    <a href="/records/<%= data.id %>">詳細へ戻る</a>
+</body>
+</html>
