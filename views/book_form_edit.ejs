@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>本の編集</title>
+</head>
+
+<body>
+    <h2>本の編集</h2>
+    <form action="/books/<%= data.id %>/update" method="post">
+        <p>書名: <input type="text" name="title" value="<%= data.title %>" required></p>
+        <p>著者: <input type="text" name="author" value="<%= data.author %>" required></p>
+        <p>ジャンル: <input type="text" name="genre" value="<%= data.genre %>" required></p>
+        <p>状態: <input type="text" name="status" value="<%= data.status %>" required></p>
+        <input type="submit" value="更新">
+    </form>
+    <a href="/books/<%= data.id %>">詳細へ戻る</a>
+</body>
+</html>
