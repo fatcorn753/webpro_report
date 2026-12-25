@@ -166,4 +166,19 @@ app.get("/records", (req, res) => {
     res.render('record_list', { data: records });
 });
 
+app.get("/records/:id", (req, res) => {
+    const id = Number(req.params.id);
+    let record;
+    for (let i = 0; i < records.length; i++) {
+        if (records[i].id == id) {
+            record = records[i];
+        }
+    }
+    if (record === undefined) {
+        res.status(404).send("該当する収支がありません");
+        return;
+    }
+    res.render('record_detail', { data: record });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
