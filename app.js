@@ -34,7 +34,8 @@ app.get("/classrooms/:id", (req, res) => {
 });
 
 app.post("/classrooms", (req, res) => {
-    const id = classrooms.length + 1;
+    const id = classroomNextId;
+    classroomNextId++;
     const number = req.body.number;
     const name = req.body.name;
     const day = req.body.day;
