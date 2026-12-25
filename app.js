@@ -119,4 +119,14 @@ app.post("/books", (req, res) => {
     res.redirect("/books");
 });
 
+app.post("/books/:id/delete", (req, res) => {
+    const id = Number(req.params.id);
+    for (let i = 0; i < books.length; i++) {
+        if (books[i].id == id) {
+            books.splice(i, 1);
+        }
+    }
+    res.redirect("/books");
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
