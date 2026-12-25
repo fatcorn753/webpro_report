@@ -90,4 +90,19 @@ app.get("/books", (req, res) => {
     res.render('book_list', { data: books });
 });
 
+app.get("/books/:id", (req, res) => {
+    const id = Number(req.params.id);
+    let book;
+    for (let i = 0; i < books.length; i++) {
+        if (books[i].id == id) {
+            book = books[i];
+        }
+    }
+    if (book === undefined) {
+        res.status(404).send("該当する本がありません");
+        return;
+    }
+    res.render('book_detail', { data: book });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

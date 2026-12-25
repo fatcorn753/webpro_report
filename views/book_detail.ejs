@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>本の詳細</title>
+</head>
+
+<body>
+    <h2>本の詳細</h2>
+    <table border="1">
+        <tr><th>書名</th><td><%= data.title %></td></tr>
+        <tr><th>著者</th><td><%= data.author %></td></tr>
+        <tr><th>ジャンル</th><td><%= data.genre %></td></tr>
+        <tr><th>状態</th><td><%= data.status %></td></tr>
+    </table>
+    <a href="/books">一覧へ戻る</a>
+</body>
+</html>
