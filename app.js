@@ -87,6 +87,7 @@ let books = [
     { id: 1, title: "コンピュータシステムの理論と実装", author: "Noam Nisan, Shimon Schocken", genre: "技術書", status: "未読" },
     { id: 2, title: "ノルウェイの森", author: "村上春樹", genre: "小説", status: "読了" },
 ];
+let bookNextId = 3;
 
 app.get("/books", (req, res) => {
     res.render('book_list', { data: books });
@@ -112,7 +113,8 @@ app.get("/books/:id", (req, res) => {
 });
 
 app.post("/books", (req, res) => {
-    const id = books.length + 1;
+    const id = bookNextId;
+    bookNextId++;
     const title = req.body.title;
     const author = req.body.author;
     const genre = req.body.genre;
