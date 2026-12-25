@@ -144,4 +144,17 @@ app.get("/books/:id/edit", (req, res) => {
     res.render('book_form_edit', { data: book });
 });
 
+app.post("/books/:id/update", (req, res) => {
+    const id = Number(req.params.id);
+    for (let i = 0; i < books.length; i++) {
+        if (books[i].id == id) {
+            books[i].title = req.body.title;
+            books[i].author = req.body.author;
+            books[i].genre = req.body.genre;
+            books[i].status = req.body.status;
+        }
+    }
+    res.redirect("/books/" + id);
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
