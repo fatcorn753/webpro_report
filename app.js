@@ -166,6 +166,10 @@ app.get("/records", (req, res) => {
     res.render('record_list', { data: records });
 });
 
+app.get("/records/create", (req, res) => {
+    res.render('record_form_create');
+});
+
 app.get("/records/:id", (req, res) => {
     const id = Number(req.params.id);
     let record;
