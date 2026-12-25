@@ -90,6 +90,10 @@ app.get("/books", (req, res) => {
     res.render('book_list', { data: books });
 });
 
+app.get("/books/create", (req, res) => {
+    res.render('book_form_create');
+});
+
 app.get("/books/:id", (req, res) => {
     const id = Number(req.params.id);
     let book;
