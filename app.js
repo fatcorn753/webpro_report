@@ -157,4 +157,13 @@ app.post("/books/:id/update", (req, res) => {
     res.redirect("/books/" + id);
 });
 
+let records = [
+    { id: 1, item: "アルバイト代", amount: "30000", type: "収入", date: "12月15日" },
+    { id: 2, item: "教科書", amount: "3000", type: "支出", date: "12月20日" },
+];
+
+app.get("/records", (req, res) => {
+    res.render('record_list', { data: records });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
