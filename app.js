@@ -205,4 +205,19 @@ app.post("/records/:id/delete", (req, res) => {
     res.redirect("/records");
 });
 
+app.get("/records/:id/edit", (req, res) => {
+    const id = Number(req.params.id);
+    let record;
+    for (let i = 0; i < records.length; i++) {
+        if (records[i].id == id) {
+            record = records[i];
+        }
+    }
+    if (record === undefined) {
+        res.status(404).send("該当する収支がありません");
+        return;
+    }
+    res.render('record_form_edit', { data: record });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
