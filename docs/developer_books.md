@@ -78,6 +78,12 @@ let books = [
 - 処理: `/public/index.html` へリダイレクトする（HTTP 302）
 - 出力: ホーム画面
 
+### GET /public/index.html
+
+- 入力: なし
+- 処理: 静的ファイル（public/index.html）を返す
+- 出力: ホーム画面（index.html）．教室一覧，本棚，収支一覧へのリンクを表示する
+
 ### GET /books
 
 - 入力: なし
